@@ -6,3 +6,4 @@ out/
 *.pcap*
 *.log
 .DS_Store
+beagley-ai/build/

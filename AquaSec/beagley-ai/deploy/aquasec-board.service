@@ -1,0 +1,18 @@
+[Unit]
+Description=AquaSec BeagleY-AI indicator and local telemetry
+ConditionPathExists=/proc/device-tree/model
+
+[Service]
+Type=simple
+WorkingDirectory=%h/AquaSec
+EnvironmentFile=%h/.config/aquasec/board.env
+ExecStart=/usr/bin/python3 -B -u -m aquasec.beagley --spi ${AQUASEC_SPI}
+NoNewPrivileges=true
+UMask=0077
+Restart=no
+TimeoutStopSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

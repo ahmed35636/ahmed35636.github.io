@@ -42,7 +42,7 @@ def frame(transaction, pdu):
     return struct.pack(">HHHB", transaction, 0, len(pdu) + 1, 1) + pdu
 
 
-async def connection(reader, writer, snapshot):
+async def connection(reader, writer, snapshot, encode=registers):
     try:
         while True:
             head = await asyncio.wait_for(reader.readexactly(7), 10)
@@ -50,7 +50,7 @@ async def connection(reader, writer, snapshot):
             if proto or unit != 1 or not 2 <= length <= 254:
                 break
             body = await asyncio.wait_for(reader.readexactly(length - 1), 3)
-            writer.write(frame(tx, respond(body, registers(snapshot()))))
+            writer.write(frame(tx, respond(body, encode(snapshot()))))
             await asyncio.wait_for(writer.drain(), 3)
     except (asyncio.IncompleteReadError, TimeoutError, ConnectionError):
         pass

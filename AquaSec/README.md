@@ -1,12 +1,26 @@
 # AquaSec · Water distribution and OT security testbed
 
-A 1,000 L service reservoir, a two-point pump controller and a read-only Modbus TCP endpoint. Eight deterministic scenarios connect process failures to observable controller states. A separate passive-monitoring pipeline evaluates synthetic Zeek and Wireshark records against a proposed network policy.
+AquaSec pairs a **BeagleY-AI embedded Linux I/O bench** with a software model of a 1,000 L service reservoir. Both use the same pump control law and read-only Modbus TCP protocol. Eight deterministic scenarios connect process failures to observable controller states. A separate passive-monitoring pipeline evaluates synthetic Zeek and Wireshark records against a proposed network policy.
+
+**[BeagleY-AI hardware guide](beagley-ai/README.md)** · [C SPI/GPIO driver](beagley-ai/hal/station.c) · [Board controller](aquasec/beagley.py) · [OpenPLC observer](beagley-ai/OpenPLC_Mirror.st) · [Verification record](examples/verification.md)
 
 ![AquaSec replay at scan 102 showing high-high trip, 902 L model volume, 30 percent indicated level and pump proof still on](docs/station.png)
 
 **Start with the overfill case.** The transmitter reports 30% while the reservoir holds 902 L. The high switch trips at 102 s. Two scans later the controller also latches a feedback mismatch. The pump remains on long enough to spill 28 L. The engineering question is whether the protective action changed the process.
 
 **[Download the interactive replay](https://github.com/ahmed35636/ahmed35636.github.io/raw/refs/heads/aquasec/AquaSec/examples/AquaSec.html)** and open it locally in a browser. Select **Overfill**, press **First trip**, then advance to 104 s to see the mismatch latch. The replay works offline without Python.
+
+## Embedded implementation
+
+The BeagleY-AI samples an MCP3208 over SPI. CH0 represents tank level and CH1 represents source availability. The C driver owns the GPIO lines for four physical contacts, a request LED and a separate electrical feedback input. The Python controller compares feedback against its previous request before deciding the next output. The [wiring schedule and test procedure](beagley-ai/README.md) cover each pin and the loss-of-feedback case.
+
+| Profile | Signal source | Output and evidence |
+|---|---|---|
+| BeagleY-AI I/O | Two analog dials and four contacts | LED, feedback, FC04 registers and timestamped board capture |
+| Processor comparison | Host model over SSH | Remote Python decisions compared scan-by-scan against the host |
+| Software simulation | Eight repeatable plant scenarios | Volume, demand, spill, alarms and interactive replay |
+
+The dashboard above shows a software scenario. The board profile has no flowmeter and marks flow readings unavailable.
 
 ## Run locally
 
@@ -24,6 +38,8 @@ python3 -m unittest discover -s tests -v
 python3 -m aquasec demo
 python3 -m aquasec analyze fixtures/modbus.ndjson
 ```
+
+To build and test the board driver on Linux with GCC, GNU make and GPIO v2 headers, run `make -C beagley-ai clean test`. The driver tests use simulated device calls. For the physical bench, follow the [BeagleY-AI setup](beagley-ai/README.md) before running any device commands.
 
 Open **out/AquaSec.html** in a browser. Select a scenario, scrub the timeline or jump to the first trip. The HTML is self-contained. The same command produces eight scan-by-scan CSV files, a tag schedule, a scenario summary and an offline monitoring report. With Node.js installed, run `node tests/replay.js` after generation to check replay behavior.
 
@@ -65,4 +81,4 @@ The native service loops one scenario. An optional [Compose configuration](compo
 
 ## Engineering scope
 
-This is a software-in-the-loop laboratory. The test record separates executed code from integration artifacts. OpenPLC source, a FUXA point schedule, BeagleY-AI processor bench tooling, pfSense rules and Grafana provisioning are provided for independent commissioning. Physical I/O, external products and standards compliance require separate evidence. No live plant connection, safety function or certification is asserted.
+The test record distinguishes host software checks from physical bench measurements. OpenPLC source, a FUXA point schedule, pfSense rules and Grafana provisioning are included for commissioning. The BeagleY-AI hardware profile drives a low-voltage indicator only. No live plant connection, safety function or certification is asserted.

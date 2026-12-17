@@ -1,6 +1,8 @@
 # Commissioning plan • isolated, indicator-only bench
 
-Keep all actuator outputs virtual. Do not connect to a utility network, pump, motor, valve or safety circuit. Use a dedicated lab machine or VM, unique credentials and no upstream route. Preserve the original configuration and record versions, the Git revision and SHA-256 hashes of evidence. Validate address mappings on the installed runtime before drawing conclusions.
+Keep all pump and valve actuation virtual. Do not connect to a utility network, pump, motor, valve or safety circuit. Use a dedicated lab machine or VM, unique credentials and no upstream route. Preserve the original configuration and record versions, the Git revision and SHA-256 hashes of evidence. Validate address mappings on the installed runtime before drawing conclusions.
+
+For the **native BeagleY-AI SPI/GPIO profile**, follow the [embedded bench guide](../beagley-ai/README.md). It has its own wiring, service and register extensions. Section 4 below describes a separate processor comparison over SSH.
 
 ## 1 • Local reference
 
@@ -88,7 +90,8 @@ For pfSense review the [network plan](security.md). Inspect logs and captures fr
 | Offline monitoring | Synthetic fixtures | Independent capture replay and address reconciliation |
 | FUXA | Point schedule | Tag quality, scaling, stale state, no write controls |
 | OpenPLC | ST source | Successful compile and row-by-row output match |
-| BeagleY-AI | Local subprocess only | 240 complete SSH exchanges per scenario, board identity and timing log |
+| BeagleY-AI I/O | Native C host tests with mocked peripherals | Device trace, wiring revision and observed LED/feedback transitions |
+| BeagleY-AI processor comparison | Local subprocess only | 240 complete SSH exchanges per scenario, board identity and timing log |
 | Grafana | Provisioning files | Successful scrape, query results and screenshot |
 | pfSense | Policy design | Approved config, pass/block logs and path review |
 | Physical HIL | Planned | Approved I/O design, calibrated measurements and witnessed results |

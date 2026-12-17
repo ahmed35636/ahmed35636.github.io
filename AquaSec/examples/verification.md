@@ -13,12 +13,26 @@ Local Linux run, CPython 3.12.16, Node.js 24.24.0. All process measurements belo
 | Data reproducibility | Regenerated tags, scenario summary and monitoring report matched the checked-in artifacts. |
 | Configuration checks | Compose and provisioning YAML parsed locally. Dashboard JSON and its AquaSec metric names matched exporter output. |
 
+## BeagleY-AI driver verification
+
+The [board profile](../beagley-ai/README.md) has its own host-side checks on x86-64 Linux. These tests validate logic, framing and cleanup under controlled inputs. They cannot measure electrical behavior, confirm a board overlay or establish real-time performance.
+
+| Test group | Local outcome |
+|---|---|
+| C framing and conversion | Passed all 8 channel commands and 4,096 raw ADC codes |
+| C driver with simulated Linux calls | Passed 32 input masks, six busy-line failures, duplicate name detection, short SPI transfer and descriptor cleanup |
+| Python board tests | 11 passed, including startup qualification, latched trips, timing calculations, trace integrity and a real loopback FC04 read with fake inputs |
+| Deployment | Shell syntax and systemd unit verification passed. Installer and recorder decline execution on a non-board host. |
+
+Use [record.py](../beagley-ai/record.py) on the target to capture the board profile. No physical measurements are included in these results.
+
 ## Repeat the checks
 
 Run these from the project root in a clean checkout.
 
 ```sh
 python3 -m unittest discover -s tests -v
+make -C beagley-ai clean test
 python3 -m aquasec demo
 node tests/replay.js
 python3 -m aquasec analyze fixtures/requests.csv --format tshark
