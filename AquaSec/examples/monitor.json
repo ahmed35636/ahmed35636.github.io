@@ -1,0 +1,103 @@
+{
+  "assets": {
+    "10.62.10.10": {
+      "first": 1700000000.25,
+      "last": 1700000003.25,
+      "records": 4,
+      "roles": [
+        "server"
+      ]
+    },
+    "10.62.20.20": {
+      "first": 1700000000.25,
+      "last": 1700000003.25,
+      "records": 3,
+      "roles": [
+        "client"
+      ]
+    },
+    "10.62.20.77": {
+      "first": 1700000002.25,
+      "last": 1700000002.25,
+      "records": 1,
+      "roles": [
+        "client"
+      ]
+    }
+  },
+  "counts": {
+    "exception": 1,
+    "other_function": 1,
+    "unexpected_peer": 1,
+    "write_request": 1,
+    "wrong_unit": 1
+  },
+  "findings": [
+    {
+      "dst": "10.62.10.10",
+      "fc": 6,
+      "line": 3,
+      "port": 1502,
+      "priority": "high",
+      "rule": "unexpected_peer",
+      "src": "10.62.20.77",
+      "ts": 1700000002.25,
+      "unit": 1
+    },
+    {
+      "dst": "10.62.10.10",
+      "fc": 6,
+      "line": 3,
+      "port": 1502,
+      "priority": "high",
+      "rule": "write_request",
+      "src": "10.62.20.77",
+      "ts": 1700000002.25,
+      "unit": 1
+    },
+    {
+      "dst": "10.62.10.10",
+      "fc": 6,
+      "line": 3,
+      "port": 1502,
+      "priority": "review",
+      "rule": "exception",
+      "src": "10.62.20.77",
+      "ts": 1700000002.25,
+      "unit": 1
+    },
+    {
+      "dst": "10.62.10.10",
+      "fc": 3,
+      "line": 4,
+      "port": 1502,
+      "priority": "medium",
+      "rule": "wrong_unit",
+      "src": "10.62.20.20",
+      "ts": 1700000003.25,
+      "unit": 2
+    },
+    {
+      "dst": "10.62.10.10",
+      "fc": 3,
+      "line": 4,
+      "port": 1502,
+      "priority": "medium",
+      "rule": "other_function",
+      "src": "10.62.20.20",
+      "ts": 1700000003.25,
+      "unit": 2
+    }
+  ],
+  "format": "zeek",
+  "functions": {
+    "3": 1,
+    "4": 2,
+    "6": 1
+  },
+  "parsed": 4,
+  "policy_sha256": "2432076ac764b1b52ec61e2c34c887d2f4985532c2c4ab35db0880661e98b893",
+  "rejected_lines": [],
+  "sha256": "26f1b0eb1dad66d6a0c3ba1a5efb78e70a1090ce5aee156c82d91c608e1fcba7",
+  "source": "modbus.ndjson"
+}

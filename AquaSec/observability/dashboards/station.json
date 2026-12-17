@@ -1,0 +1,343 @@
+{
+  "uid": "aquasec-station",
+  "title": "AquaSec | Station 01 \u2022 Simulation",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Exporter up",
+      "description": "Prometheus scrape status",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"aquasec\"}",
+          "legendFormat": "Exporter up",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Observed addresses",
+      "description": "Static protocol fixture, separate from the looping tank. Monitoring evidence only.",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_offline_assets",
+          "legendFormat": "Observed addresses",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Policy hits",
+      "description": "Static protocol fixture, separate from the looping tank. Monitoring evidence only.",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_offline_findings",
+          "legendFormat": "Policy hits",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Rejected rows",
+      "description": "Static protocol fixture, separate from the looping tank. Monitoring evidence only.",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_offline_rejected_lines",
+          "legendFormat": "Rejected rows",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": true,
+          "range": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "graphMode": "none",
+        "colorMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "TK-101 \u2022 simulated volume",
+      "description": "240 s replay. A discontinuity occurs at loop reset.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_litres",
+          "legendFormat": "Model volume",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "litre",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "P-101 \u2022 request and proof",
+      "description": "Proof sampled before output changes. A sustained split indicates mismatch.",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_command",
+          "legendFormat": "Request",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "aquasec_feedback",
+          "legendFormat": "Proof",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Alarm masks \u2022 see cause table",
+      "description": "These are bit masks. Values do not rank severity.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_active",
+          "legendFormat": "Present",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "aquasec_latched",
+          "legendFormat": "Latched",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Passive monitoring \u2022 offline fixture",
+      "description": "NIST SP 800-82r3 monitoring exercise. Counts are per file. One record can hit multiple rules. No compliance score.",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "aqua-prom"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "aquasec_offline_rule_records",
+          "legendFormat": "{{rule}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "aqua-prom"
+          },
+          "instant": false,
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

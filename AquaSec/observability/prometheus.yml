@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 1s
+  scrape_timeout: 900ms
+scrape_configs:
+  - job_name: aquasec
+    static_configs:
+      - targets: ["simulator:9108"]

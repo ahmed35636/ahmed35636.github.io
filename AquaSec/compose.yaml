@@ -1,0 +1,37 @@
+# No field interfaces or published Modbus port. Only Grafana is host-visible.
+services:
+  simulator:
+    image: python:3.12-slim
+    working_dir: /lab
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./aquasec:/lab/aquasec:ro
+      - ./network:/lab/network:ro
+      - ./fixtures:/lab/fixtures:ro
+    command: ["python", "-B", "-m", "aquasec", "serve", "--container-metrics", "--case", "overfill"]
+    networks: [telemetry]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=6h"]
+    networks: [telemetry]
+  grafana:
+    image: grafana/grafana:12.1.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set a new lab password}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./observability/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [telemetry, ui]
+networks:
+  telemetry:
+    internal: true
+  ui: {}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AquaSec • Station 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a151d;color:#e7f3fa;font:15px/1.45 Arial,Helvetica,sans-serif;--dim:#9ab3bf;--aqua:#50dbc5;--gold:#ffc378;--line:#2a404e}
+main{width:min(1150px,95%);margin:24px auto}header,.row,nav,footer,.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.6px}h1 span,.good{color:var(--aqua)}
+small,h2,header b,.status{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:1.1px;text-transform:uppercase;color:var(--dim)}
+header b{margin-left:auto;color:var(--aqua);background:#103632;border:1px solid #19504e;border-radius:4px;padding:7px 11px}
+nav{margin:20px 0}nav p,footer,p{color:var(--dim)}select,button{background:#192f3d;color:inherit;border:1px solid #365364;border-radius:6px;font:600 14px Arial,sans-serif;padding:10px;cursor:pointer}button:hover{border-color:var(--aqua)}
+section,aside{background:#11232f;border:1px solid var(--line);border-radius:10px;padding:18px}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}.row{justify-content:space-between}.big{font:600 25px ui-monospace,monospace}svg{width:100%;display:block}text{fill:var(--dim);font:14px ui-monospace,monospace}.label{font-size:13px;letter-spacing:1px}.number{fill:#fff;font-size:28px;font-weight:bold}
+#alarm{margin:16px 0;padding:10px;background:#0b1b25;border-left:3px solid currentColor;font:600 14px/1.6 monospace}.bad{color:var(--gold)}
+table{border-collapse:collapse;width:100%;font:14px/1.4 ui-monospace,monospace}td{border-top:1px solid var(--line);padding:9px 0;color:var(--dim)}td:last-child{text-align:right;color:#eef6fb}
+.trend{margin:14px 0}.controls input{flex:1;min-width:110px;accent-color:var(--aqua)}#play{width:82px;background:var(--aqua);color:#052328}output{font:14px monospace}
+footer{justify-content:space-between;font-size:13px}@media(max-width:780px){.grid{grid-template-columns:1fr}header b{margin-left:0}.controls{gap:9px}section,aside{padding:12px}nav{gap:8px}.trend svg{min-height:100px}header small{display:none}main{margin:14px auto}}
+header h1,nav label,nav select,.controls button,.controls output{margin-right:10px}.controls output{margin-left:8px}header,nav,.controls{column-gap:4px}
+</style>
+<main>
+<header><h1><span>◈</span> AquaSec</h1><small>Distribution &nbsp; / &nbsp; Station 01</small><b>● Simulation replay</b></header>
+<nav><label for="case">Scenario</label><select id="case"></select><p id="about"></p></nav>
+<div class="grid">
+<section><div class="row"><h2>01 &nbsp; Service reservoir</h2><small>TK-101 &nbsp; 1,000 L</small></div>
+<svg viewBox="0 0 600 304" role="img" aria-label="Water from the suction header enters the tank through pump P-101 and exits to consumers">
+<defs><pattern id="mesh" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#294453"/></pattern>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#167da0"/><stop offset="1" stop-color="#134261"/></linearGradient></defs>
+<rect y="16" width="600" height="278" fill="url(#mesh)"/>
+<path d="M20 159 H212 V61 H283 M468 234 H575" stroke="#537282" stroke-width="9" fill="none" stroke-linejoin="round"/>
+<path id="pipe" d="M20 159 H212 V61 H283" stroke-width="4" stroke-dasharray="9 5" fill="none"/>
+<path d="M468 234 H575" stroke="#57a8d5" stroke-width="4" stroke-dasharray="9 5"/><path d="M568 222 L586 234 L568 246Z" fill="#93bacd"/>
+<text x="18" y="133">Source</text><circle cx="132" cy="159" r="32" fill="#122832" stroke="#a5bdcb" stroke-width="3"/>
+<path id="pump" d="M116 138 L156 159 L116 180Z"/><text x="132" y="107" text-anchor="middle">P-101</text>
+<text x="132" y="218" text-anchor="middle" id="proof"></text><text x="132" y="242" text-anchor="middle" id="inflow"></text>
+<rect x="278" y="33" width="192" height="232" rx="7" stroke="#a7c1cf" stroke-width="3" fill="#0b1922"/>
+<rect id="fill" x="282" width="184" fill="url(#water)"/><path id="surface" stroke="#6cdedc" stroke-width="3"/>
+<path d="M278 58 H480 M278 92 H480 M278 182 H480" stroke="#aec9d1" stroke-dasharray="4 5" opacity=".65"/>
+<text x="488" y="62" style="fill:#ffc378">90% HH</text><text x="488" y="96">75% OFF</text><text x="488" y="186">35% ON</text>
+<text id="volume" class="number" x="374" y="150" text-anchor="middle"></text><text id="flow" x="530" y="264" text-anchor="middle"></text>
+<text x="374" y="290" text-anchor="middle">Model volume</text>
+</svg></section>
+<aside><div class="row"><h2>02 &nbsp; Controller</h2><span id="mode" class="status"></span></div>
+<div id="alarm"></div>
+<table><tr><td>LT-101 / indicated</td><td id="sensor"></td></tr>
+<tr><td>P-101 / request</td><td id="cmd"></td></tr><tr><td>P-101 / proof</td><td id="fb"></td></tr>
+<tr><td>Active / latched</td><td id="mask"></td></tr><tr><td>Spill to date</td><td id="spill"></td></tr>
+<tr><td>Unserved demand</td><td id="short"></td></tr></table></aside></div>
+<section class="trend"><div class="row"><h2>03 &nbsp; Level history</h2><small><span class="good">━ Model</span> &nbsp; <span class="bad">┄ LT-101</span> &nbsp; %</small></div>
+<svg viewBox="0 0 1060 157" aria-label="Model and transmitter history, with a movable time cursor" role="img">
+<g id="axes"></g><path id="actual" stroke="#50dbc5" stroke-width="3" fill="none"/><path id="measured" stroke="#ffc378" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<path id="needle" stroke="#fff" stroke-width="1.5"/><circle id="dot" r="5" fill="#fff"/></svg>
+<div class="controls"><button id="play">Play</button><button id="event">First trip</button><input id="time" aria-label="Scan" type="range" min="0" max="239" value="0"><output id="clock"></output><select aria-label="Replay speed" id="speed"><option>1×</option><option selected>4×</option><option>12×</option></select></div></section>
+<footer><span id="offline"></span><small>FC04 &nbsp; / &nbsp; Read-only replay</small></footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s;
+let c,t=0,timer;
+const X=i=>52+980*i/239,Y=v=>122-v*.102;
+for(const [id,info] of Object.entries(data.cases)) $('case').add(new Option(id[0].toUpperCase()+id.slice(1),id));
+for(let i=0;i<=100;i+=25) $('axes').innerHTML+='<text x="7" y="'+(Y(i*10)+4)+'">'+i+'</text><path stroke="#28414f" d="M52 '+Y(i*10)+' h980"/>';
+for(const i of [0,40,80,120,160,200,239]) $('axes').innerHTML+='<text x="'+X(i)+'" y="148" text-anchor="middle">'+i+' s</text>';
+function line(arr){return arr.map((v,i)=>v>1000?'':((!i||arr[i-1]>1000)?'M':'L')+X(i)+' '+Y(v)).join(' ')}
+function render(){
+ const v=c.litres[t], y=261-.224*v, on=c.feedback[t], col=on?'#50dbc5':'#637e8b', trip=c.latched[t];
+ $('time').value=t;txt('clock',String(t).padStart(3,'0')+' / 239 s');
+ $('fill').setAttribute('y',y);$('fill').setAttribute('height',261-y);$('surface').setAttribute('d','M282 '+y+' h184');
+ $('pump').setAttribute('fill',col);$('pipe').setAttribute('stroke',c.supply[t]?'#50dbc5':'#637e8b');
+ txt('proof',on?'PROVEN ON':'PROVEN OFF');txt('inflow',c.supply[t]+' L/s in');txt('flow',c.delivered[t]+' L/s out');
+ txt('volume',v+' L');txt('sensor',c.level[t]>1000?'INVALID':(c.level[t]/10).toFixed(1)+' %');
+ txt('cmd',c.command[t]?'ON':'OFF');txt('fb',on?'ON':'OFF');txt('mask',c.active[t]+' / '+trip);
+ for(const [id,key] of [['spill','spill'],['short','unmet']]) txt(id,c[key].slice(0,t).reduce((a,b)=>a+b,0)+' L');
+ txt('mode',trip?'TRIPPED':c.running[t]?'AUTO':'IDLE');
+ txt('alarm',trip?Object.entries(data.trips).filter(([bit])=>trip&bit).map(([,name])=>name.split('_').join(' ')).join(' + '):c.unmet[t]?'DEMAND SHORTFALL':'NO LATCHED TRIPS');
+ $('alarm').className=trip||c.unmet[t]?'bad':'good';
+ $('needle').setAttribute('d','M'+X(t)+' 12 V126');$('dot').setAttribute('cx',X(t));$('dot').setAttribute('cy',Y(v));
+}
+function stop(){clearInterval(timer);timer=null;txt('play','Play')}
+function load(){
+ stop();c=data.cases[$('case').value];t=c.summary.first_trip_s??48;txt('about',c.description);
+ $('actual').setAttribute('d',line(c.litres));$('measured').setAttribute('d',line(c.level));
+ txt('event',c.summary.first_trip_s===null?'Start':'First trip');render()
+}
+$('case').onchange=load;$('time').oninput=e=>{stop();t=+e.target.value;render()};
+$('event').onclick=()=>{stop();t=c.summary.first_trip_s??0;render()};
+$('play').onclick=()=>{if(timer)return stop();if(t>=239)t=0;txt('play','Pause');timer=setInterval(()=>{t++;render();if(t>=239)stop()},1000/parseInt($('speed').value))};
+$('speed').onchange=()=>{if(timer){stop();$('play').click()}};
+txt('offline','Separate synthetic OT log  /  '+data.counts.unexpected_peer+' unexpected peer  ·  '+data.counts.write_request+' write request  ·  '+data.counts.exception+' exception');
+$('case').value='overfill';load();
+</script></html>

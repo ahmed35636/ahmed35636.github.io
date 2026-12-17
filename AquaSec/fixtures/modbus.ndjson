@@ -1,0 +1,4 @@
+{"ts":1700000000.25,"uid":"LAB01","id.orig_h":"10.62.20.20","id.orig_p":45000,"id.resp_h":"10.62.10.10","id.resp_p":1502,"unit":1,"func":"READ_INPUT_REGISTERS"}
+{"ts":1700000001.25,"uid":"LAB01","id.orig_h":"10.62.20.20","id.orig_p":45000,"id.resp_h":"10.62.10.10","id.resp_p":1502,"unit":1,"func":"READ_INPUT_REGISTERS"}
+{"ts":1700000002.25,"uid":"LAB02","id.orig_h":"10.62.20.77","id.orig_p":45001,"id.resp_h":"10.62.10.10","id.resp_p":1502,"unit":1,"func":"WRITE_SINGLE_REGISTER","exception":"ILLEGAL_FUNCTION"}
+{"ts":1700000003.25,"uid":"LAB01","id.orig_h":"10.62.20.20","id.orig_p":45000,"id.resp_h":"10.62.10.10","id.resp_p":1502,"unit":2,"func":"READ_HOLDING_REGISTERS"}

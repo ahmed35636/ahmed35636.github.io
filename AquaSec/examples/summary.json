@@ -1,0 +1,66 @@
+{
+  "invalid": {
+    "first_trip_s": 8,
+    "max_L": 752,
+    "min_L": 278,
+    "spill_L": 0,
+    "starts": 3,
+    "unmet_L": 0
+  },
+  "normal": {
+    "first_trip_s": null,
+    "max_L": 752,
+    "min_L": 296,
+    "spill_L": 0,
+    "starts": 2,
+    "unmet_L": 0
+  },
+  "overfill": {
+    "first_trip_s": 102,
+    "max_L": 1000,
+    "min_L": 296,
+    "spill_L": 28,
+    "starts": 1,
+    "unmet_L": 0
+  },
+  "proof": {
+    "first_trip_s": 10,
+    "max_L": 752,
+    "min_L": 278,
+    "spill_L": 0,
+    "starts": 3,
+    "unmet_L": 0
+  },
+  "source": {
+    "first_trip_s": 12,
+    "max_L": 752,
+    "min_L": 278,
+    "spill_L": 0,
+    "starts": 3,
+    "unmet_L": 0
+  },
+  "stale": {
+    "first_trip_s": 10,
+    "max_L": 754,
+    "min_L": 296,
+    "spill_L": 0,
+    "starts": 3,
+    "unmet_L": 0
+  },
+  "stop": {
+    "first_trip_s": 10,
+    "max_L": 754,
+    "min_L": 296,
+    "spill_L": 0,
+    "starts": 3,
+    "unmet_L": 0
+  },
+  "surge": {
+    "first_trip_s": null,
+    "max_L": 750,
+    "min_L": 0,
+    "spill_L": 0,
+    "starts": 1,
+    "unmet_L": 130
+  }
+}

@@ -1,0 +1,13 @@
+tag,function,offset,reference,type,unit,description
+LT101,4,0,30001,UINT16,permille,"Transmitter, 65535 invalid"
+P101_CMD,4,1,30002,UINT16,bool,Pump request
+P101_FB,4,2,30003,UINT16,bool,Proof contact sampled before scan
+TRIP_LATCH,4,3,30004,UINT16,mask,Latched trip causes
+TRIP_NOW,4,4,30005,UINT16,mask,Present trip causes
+AUTO,4,5,30006,UINT16,bool,Controller armed
+SEQ,4,6,30007,UINT16,count,Acquisition sequence modulo 65536
+LSHH101,4,7,30008,UINT16,bool,Independent high switch
+SOURCE_OK,4,8,30009,UINT16,bool,Suction permissive
+SIM_SEC,4,9,30010,UINT16,s,Scenario time modulo 65536
+FLOW_IN,4,10,30011,UINT16,L/s,Simulated inlet after command
+FLOW_OUT,4,11,30012,UINT16,L/s,Simulated delivered demand

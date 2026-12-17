@@ -1,0 +1,14 @@
+{
+  "hosts": {
+    "HMI-201": "10.62.20.20",
+    "SIM-101": "10.62.10.10",
+    "MON-301": "10.62.30.30",
+    "SENSOR-301": "10.62.30.31"
+  },
+  "passes": [
+    {"id": "C01", "interface": "SUPERVISORY", "src": "HMI-201", "dst": "SIM-101", "proto": "tcp", "port": 1502},
+    {"id": "C02", "interface": "MONITORING", "src": "MON-301", "dst": "SIM-101", "proto": "tcp", "port": 9108}
+  ],
+  "modbus": {"conduit": "C01", "unit": 1, "functions": [4]},
+  "default": "block-log"
+}
